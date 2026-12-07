@@ -2,6 +2,8 @@
 
 A public moving image library with a small, private editor dashboard.
 
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deploying the API on Render and the Vite frontend on Vercel.
+
 ## Project layout
 
 ```text

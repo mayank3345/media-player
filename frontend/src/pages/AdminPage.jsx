@@ -8,7 +8,7 @@ import useLoading from '../hooks/useLoading.js';
 const API = import.meta.env.VITE_API_URL || '';
 
 export default function AdminPage() {
-  const [token, setToken] = useState(() => sessionStorage.getItem('stillroom_token') || '');
+  const [token, setToken] = useState(() => sessionStorage.getItem('explay_token') || '');
   const [videos, setVideos] = useState([]);
   const [categories, setCategories] = useState([]);
   const [categoryMode, setCategoryMode] = useState('saved');
@@ -42,7 +42,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (token) {
-      sessionStorage.setItem('stillroom_token', token);
+      sessionStorage.setItem('explay_token', token);
       void load();
     }
   }, [token, load]);
@@ -176,13 +176,13 @@ export default function AdminPage() {
 
   function signOut() {
     setToken('');
-    sessionStorage.removeItem('stillroom_token');
+    sessionStorage.removeItem('explay_token');
   }
 
   return <div className="admin-page">
     {loading && <LoadingScreen message={busy ? 'Saving your changes…' : token ? 'Updating the collection…' : 'Signing you in…'} />}
     <header className="admin-top">
-      <Link to="/" className="brand"><span className="brand-mark">S</span><span>stillroom<span className="brand-period">.</span></span></Link>
+      <Link to="/" className="brand"><span className="brand-mark">E</span><span>EXPLAY<span className="brand-period">.</span></span></Link>
       <Link className="back-library" to="/"><ArrowLeft size={15}/> Back to library</Link>
     </header>
     {!token ? <main className="login-wrap"><div className="login-card">
@@ -190,7 +190,7 @@ export default function AdminPage() {
       <span className="eyebrow">A QUIET CORNER FOR THE EDITORS</span>
       <h1>Welcome <em>back.</em></h1><p>Sign in to tend to the collection.</p>
       <form onSubmit={login}>
-        <label>Email address<input name="email" type="email" required placeholder="you@stillroom.film" autoComplete="username"/></label>
+        <label>Email address<input name="email" type="email" required placeholder="admin@example.com" autoComplete="username"/></label>
         <label>Password<input name="password" type="password" required placeholder="Enter your password" autoComplete="current-password"/></label>
         {error && <div className="error-note">{error}</div>}
         <button className="button-dark" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={16}/></button>
@@ -198,7 +198,7 @@ export default function AdminPage() {
       <span className="login-security"><ShieldCheck size={14}/> PRIVATE EDITOR ACCESS</span>
     </div></main> : <main className="dashboard">
       <div className="dash-heading">
-        <div><span className="eyebrow">STILLROOM / ADMINISTRATION</span><h1>The <em>backroom.</em></h1><p>A little care goes a long way. Manage the films in your collection.</p></div>
+        <div><span className="eyebrow">EXPLAY / ADMINISTRATION</span><h1>The <em>backroom.</em></h1><p>A little care goes a long way. Manage the films in your collection.</p></div>
         <button className="sign-out" onClick={signOut}><LogOut size={15}/> Sign out</button>
       </div>
       {error && <div className="error-note">{error}</div>}
