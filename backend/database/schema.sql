@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS videos (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  video_url TEXT NOT NULL,
+  thumbnail_url TEXT NOT NULL,
+  thumbnail_public_id VARCHAR(255),
+  category VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO categories (name)
+SELECT DISTINCT BTRIM(category)
+FROM videos
+WHERE category IS NOT NULL AND BTRIM(category) <> ''
+ON CONFLICT (name) DO NOTHING;
+
+ALTER TABLE videos DROP COLUMN IF EXISTS description;
+ALTER TABLE videos ALTER COLUMN category DROP DEFAULT;

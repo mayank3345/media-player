@@ -1,0 +1,8 @@
+export const initialVideos = [
+  { id: 'a1', title: 'A place to begin again', category: 'Short film', year: '2024', duration: '08:42', thumbnail_url: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85', video_url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' },
+  { id: 'a2', title: 'The shape of the everyday', category: 'Documentary', year: '2023', duration: '12:16', thumbnail_url: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85', video_url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' },
+  { id: 'a3', title: 'Notes from the blue hour', category: 'Field notes', year: '2024', duration: '05:31', thumbnail_url: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85', video_url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' },
+  { id: 'a4', title: 'Soft forms, slow spaces', category: 'Creative process', year: '2022', duration: '09:08', thumbnail_url: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=85', video_url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' },
+  { id: 'a5', title: 'Where the water remembers', category: 'Short film', year: '2024', duration: '06:54', thumbnail_url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85', video_url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' },
+  { id: 'a6', title: 'On making room', category: 'Conversation', year: '2023', duration: '18:22', thumbnail_url: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=85', video_url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' }
+];
